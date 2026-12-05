@@ -99,7 +99,18 @@ nav a {
   text-decoration: none;
 }
 
-.open-app {
+.bar nav {
+  flex: 1;
+  justify-content: center;
+  gap: 28px;
+}
+
+.bar nav a {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.log-in {
   margin-left: auto;
 }
 
@@ -125,6 +136,20 @@ nav a {
   font-size: 14px;
 }
 
+.button.big {
+  padding: 16px 34px;
+  font-size: 17px;
+}
+
+.button.gray {
+  background: #ebe3ef;
+  color: var(--ink);
+}
+
+.button.dark {
+  background: var(--ink);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -132,17 +157,44 @@ nav a {
   justify-content: center;
 }
 
-/* Hero and sections */
-.hero {
-  padding: 72px 0 48px;
+/* Home hero: a full screen with the headline and two buttons, the note at the bottom */
+.hero-full {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 64px);
+  padding: 24px 20px 32px;
   text-align: center;
 }
 
-.hero h1 {
-  font-size: clamp(32px, 5vw, 52px);
-  margin: 0 0 16px;
+.hero-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
+.hero-full h1 {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Mukta, sans-serif;
+  font-size: clamp(44px, 8vw, 112px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  color: var(--rose);
+}
+
+.hero-actions {
+  margin-top: 56px;
+}
+
+.hero-note {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* Sections */
 .lead {
   max-width: 640px;
   margin: 0 0 24px;
@@ -150,7 +202,11 @@ nav a {
   color: var(--muted);
 }
 
-.hero .lead,
+.intro {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
 .intro .lead {
   margin: 0 auto 28px;
 }
@@ -158,11 +214,6 @@ nav a {
 .block h1 {
   font-size: clamp(30px, 4vw, 40px);
   margin: 0 0 12px;
-}
-
-.intro {
-  text-align: center;
-  margin-bottom: 8px;
 }
 
 .block h2 {
@@ -272,12 +323,15 @@ details p {
   color: var(--muted);
 }
 
-@media (max-width: 640px) {
-  .open-app {
-    margin-left: 0;
+@media (max-width: 760px) {
+  .bar nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 14px 18px;
   }
 
-  .hero {
-    padding-top: 48px;
+  .hero-actions {
+    margin-top: 36px;
   }
 }

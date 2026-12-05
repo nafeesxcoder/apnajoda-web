@@ -14,12 +14,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#FBF4FF" };
 
 const NAV = [
-  { href: "/desktop/", label: "Desktop" },
-  { href: "/plans/", label: "Plans" },
+  { href: "/#product", label: "Product" },
+  { href: "/plans/", label: "Subscriptions" },
   { href: "/safety/", label: "Safety" },
+  { href: "/help/", label: "Support" },
   { href: "/download/", label: "Download" },
-  { href: "/help/", label: "Help" },
-  { href: "/contact.html", label: "Contact" },
+  { href: "/#events", label: "Events" },
 ];
 
 const LEGAL = [
@@ -49,8 +49,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 </a>
               ))}
             </nav>
-            <a className="button small open-app" href="/app/">
-              Open app
+            <a className="button small log-in" href="/app/">
+              Log in
             </a>
           </div>
         </header>

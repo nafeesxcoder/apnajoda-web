@@ -10,26 +10,31 @@ export default function Home() {
   return (
     <>
       <LegacyLinkRedirect />
-      <section className="hero">
-        <div className="wrap">
-          <h1>Serious, verified dating for India</h1>
-          <p className="lead">
-            Meaningful connections, meaningful futures. Apnajoda is a private space for people who want a real
-            relationship, not a casual swipe.
-          </p>
-          <div className="actions">
-            <a className="button" href="/app/">
-              Open Apnajoda in your browser
+
+      <section className="hero-full">
+        <div className="hero-main">
+          <h1>
+            Serious, verified
+            <br />
+            dating for India.
+          </h1>
+          <div className="actions hero-actions">
+            <a className="button gray big" href="/download/">
+              Get the app
             </a>
-            <a className="button secondary" href="/download/">
-              Get the Android app
+            <a className="button dark big" href="/app/">
+              Create account
             </a>
           </div>
         </div>
+        <p className="hero-note">
+          Someone on Apnajoda might be your next serious match. <a href="#product">Find out how ↓</a>
+        </p>
       </section>
 
-      <section className="block">
+      <section className="block" id="product">
         <div className="wrap">
+          <h2>Built for serious relationships</h2>
           <div className="cards">
             <article className="card">
               <h3>Verified members</h3>
@@ -47,6 +52,9 @@ export default function Home() {
               <p>Profiles, posts, stories and chats are private. Search engines never index them.</p>
             </article>
           </div>
+          <p style={{ marginTop: 20 }}>
+            <a href="/desktop/">Use Apnajoda on your computer →</a>
+          </p>
         </div>
       </section>
 
@@ -58,6 +66,13 @@ export default function Home() {
             likes, boosts and filters.
           </p>
           <a href="/plans/">See the plans</a>
+        </div>
+      </section>
+
+      <section className="block" id="events">
+        <div className="wrap">
+          <h2>Events</h2>
+          <p className="muted">Coming soon.</p>
         </div>
       </section>
     </>
