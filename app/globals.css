@@ -199,7 +199,8 @@ nav a:hover {
   font-size: clamp(46px, 8.4vw, 118px);
   font-weight: 900;
   letter-spacing: -0.035em;
-  line-height: 0.98;
+  line-height: 1.04;
+  padding-bottom: 0.12em;
   background: var(--brand);
   -webkit-background-clip: text;
   background-clip: text;
