@@ -99,7 +99,7 @@ export default function ProductPage() {
             </p>
           </div>
           <div className="feature-media">
-            <img src="/screens/discover.png" alt="The Find People screen in Apnajoda" width={540} height={960} loading="lazy" />
+            <img src="/screens/discover.png" alt="The Find People screen in Apnajoda" width={540} height={960} />
           </div>
         </div>
       </section>
@@ -114,7 +114,7 @@ export default function ProductPage() {
             </p>
           </div>
           <div className="feature-media">
-            <img src="/screens/kundli.png" alt="The kundli matching screen in Apnajoda" width={540} height={960} loading="lazy" />
+            <img src="/screens/kundli.png" alt="The kundli matching screen in Apnajoda" width={540} height={960} />
           </div>
         </div>
       </section>
@@ -129,7 +129,7 @@ export default function ProductPage() {
             </p>
           </div>
           <div className="feature-media">
-            <img src="/screens/chat.png" alt="A chat in Apnajoda" width={540} height={960} loading="lazy" />
+            <img src="/screens/chat.png" alt="A chat in Apnajoda" width={540} height={960} />
           </div>
         </div>
       </section>
@@ -164,7 +164,7 @@ export default function ProductPage() {
             </ol>
           </div>
           <div className="feature-media">
-            <img src="/screens/profile.png" alt="A profile in Apnajoda" width={540} height={960} loading="lazy" />
+            <img src="/screens/profile.png" alt="A profile in Apnajoda" width={540} height={960} />
           </div>
         </div>
       </section>
