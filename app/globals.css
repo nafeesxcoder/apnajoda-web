@@ -297,6 +297,101 @@ details p {
   color: var(--muted);
 }
 
+/* Product page */
+.statement {
+  padding: 56px 20px;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Mukta, sans-serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.statement p {
+  margin: 0;
+}
+
+.feature-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.feature-row.flip .feature-text {
+  order: 2;
+}
+
+.feature-media img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(20, 16, 46, 0.18);
+}
+
+.feature-row h2 {
+  font-size: 30px;
+  margin: 0 0 12px;
+}
+
+.stack {
+  margin-top: 16px;
+}
+
+.stack-item {
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.stack-item h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.stack-item p {
+  margin: 0;
+}
+
+.steps {
+  margin: 16px 0 0;
+  padding-left: 20px;
+  color: var(--ink);
+}
+
+.steps li {
+  margin-bottom: 6px;
+}
+
+.centered {
+  text-align: center;
+}
+
+.centered .actions {
+  margin-top: 20px;
+}
+
+.small-note {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.band {
+  padding: 22px 20px;
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.band p {
+  margin: 0;
+}
+
 /* Footer */
 .site-footer {
   margin-top: 48px;
@@ -326,5 +421,18 @@ details p {
 
   .hero-actions {
     margin-top: 36px;
+  }
+
+  .feature-row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .feature-row.flip .feature-text {
+    order: 0;
+  }
+
+  .feature-media img {
+    max-width: 260px;
   }
 }

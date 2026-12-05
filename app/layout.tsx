@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#FBF4FF" };
 
 const NAV = [
-  { href: "/#product", label: "Product" },
+  { href: "/product/", label: "Product" },
   { href: "/plans/", label: "Subscriptions" },
   { href: "/safety/", label: "Safety" },
   { href: "/help/", label: "Support" },
