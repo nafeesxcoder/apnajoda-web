@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Download",
+};
+
+const PLAY_URL = "https://play.google.com/store/apps/details?id=com.apnajoda.app";
+
+export default function DownloadPage() {
+  return (
+    <section className="block">
+      <div className="wrap">
+        <h1>Download Apnajoda</h1>
+        <p className="lead muted">Choose how you want to use Apnajoda.</p>
+
+        <div className="cards">
+          <article className="card">
+            <h3>Android app</h3>
+            <p>Get the app on Google Play. Plus and Pro are bought inside the app through Google Play.</p>
+            <p style={{ marginTop: 16 }}>
+              <a className="button" href={PLAY_URL}>
+                Get it on Google Play
+              </a>
+            </p>
+          </article>
+          <article className="card">
+            <h3>In your browser</h3>
+            <p>No download needed. Open Apnajoda in any modern browser, on a phone or a computer.</p>
+            <p style={{ marginTop: 16 }}>
+              <a className="button secondary" href="/app/">
+                Open in browser
+              </a>
+            </p>
+          </article>
+          <article className="card">
+            <h3>On your computer</h3>
+            <p>Install Apnajoda as a window on your laptop or desktop, or scan a code to open it on your phone.</p>
+            <p style={{ marginTop: 16 }}>
+              <a href="/desktop/">How to install on a computer</a>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}
