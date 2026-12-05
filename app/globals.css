@@ -73,18 +73,11 @@ h3 {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-family: Georgia, serif;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--plum);
-  text-decoration: none;
 }
 
 .brand img {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+  width: auto;
+  height: 46px;
 }
 
 nav {

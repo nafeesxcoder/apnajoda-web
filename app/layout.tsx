@@ -39,8 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <header className="site-header">
           <div className="wrap bar">
             <a className="brand" href="/">
-              <img src="/icon-192.png" alt="" width={28} height={28} />
-              Apnajoda
+              <img src="/apnajoda-logo.png" alt="Apnajoda" width={160} height={46} />
             </a>
             <nav aria-label="Main">
               {NAV.map((item) => (
