@@ -19,7 +19,9 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Mukta, sans-serif;
   line-height: 1.6;
   color: var(--ink);
-  background: var(--bg);
+  background: linear-gradient(160deg, #fff4fa 0%, #f6efff 55%, #eef3ff 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
 a {
@@ -112,7 +114,7 @@ nav a {
   display: inline-block;
   padding: 12px 22px;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--rose), var(--violet));
+  background: linear-gradient(135deg, #ec6b9e, #a57cf7);
   color: #fff;
   font-weight: 700;
   text-decoration: none;
@@ -140,7 +142,7 @@ nav a {
 }
 
 .button.dark {
-  background: var(--ink);
+  background: linear-gradient(135deg, #ec6b9e, #a57cf7);
 }
 
 .actions {
@@ -174,7 +176,10 @@ nav a {
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.02;
-  color: var(--rose);
+  background: linear-gradient(90deg, #e0457b, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-actions {
@@ -381,8 +386,8 @@ details p {
 
 .band {
   padding: 22px 20px;
-  background: var(--ink);
-  color: #fff;
+  background: linear-gradient(90deg, #ffd9ea, #e3d7ff);
+  color: var(--ink);
   text-align: center;
   font-weight: 700;
   letter-spacing: 0.04em;
