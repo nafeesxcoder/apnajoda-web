@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Product",
-};
+export const metadata = pageMetadata({
+  title: "Features and how it works · Apnajoda",
+  description:
+    "Find verified people, match kundlis, chat, share posts and stories, and play games with your matches on Apnajoda.",
+  path: "/product/",
+});
 
 const PLAY_URL = "https://play.google.com/store/apps/details?id=com.apnajoda.app";
 

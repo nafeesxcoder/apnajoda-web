@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Community guidelines",
+export const metadata = pageMetadata({
+  title: "Community guidelines · Apnajoda",
   description:
     "The rules for members on Apnajoda: who can join, how to treat people, what is not allowed, and what happens when someone breaks them.",
-};
+  path: "/safety/community-guidelines/",
+});
 
 export default function CommunityGuidelinesPage() {
   return (

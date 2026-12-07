@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Reporting and blocking",
+export const metadata = pageMetadata({
+  title: "Reporting and blocking · Apnajoda",
   description:
     "How to report or block a member, post, story or message on Apnajoda, the reasons you can choose, and what happens after you report.",
-};
+  path: "/safety/reporting/",
+});
 
 export default function ReportingPage() {
   return (

@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 import SiteIcon, { type SiteIconName } from "@/components/SiteIcon";
 
-export const metadata: Metadata = {
-  title: "Subscriptions",
+export const metadata = pageMetadata({
+  title: "Plus and Pro plans · Apnajoda",
   description:
     "Apnajoda is free to join. Plus and Pro add more likes, more reach and a blue tick, bought inside the Android app through Google Play.",
-};
+  path: "/plans/",
+});
 
 const PLAY_URL = "https://play.google.com/store/apps/details?id=com.apnajoda.app";
 

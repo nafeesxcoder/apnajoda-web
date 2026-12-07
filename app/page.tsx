@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 import { LegacyLinkRedirect } from "@/components/LegacyLinkRedirect";
 import SiteIcon, { type SiteIconName } from "@/components/SiteIcon";
 
-export const metadata: Metadata = {
-  title: { absolute: "Apnajoda: serious, verified dating for India" },
+export const metadata = pageMetadata({
+  title: "Apnajoda: serious, verified dating for India",
   description:
     "Apnajoda is a dating app for serious relationships in India. Verified members, kundli matching and private profiles. Free to join.",
-};
+  path: "/",
+});
 
 const PLAY_URL = "https://play.google.com/store/apps/details?id=com.apnajoda.app";
 

@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy and security",
+export const metadata = pageMetadata({
+  title: "Privacy and security · Apnajoda",
   description:
     "What Apnajoda collects for safety and verification, who we share it with, how long we keep it, how we protect it, and your rights.",
-};
+  path: "/safety/privacy-security/",
+});
 
 export default function PrivacySecurityPage() {
   return (

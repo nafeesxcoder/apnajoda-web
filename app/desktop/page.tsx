@@ -1,9 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import QRCode from "qrcode";
 
-export const metadata: Metadata = {
-  title: "Apnajoda on your computer",
-};
+export const metadata = pageMetadata({
+  title: "Apnajoda on your laptop or computer · Apnajoda",
+  description:
+    "Use Apnajoda on your laptop or computer. Open it in Chrome or Edge, or install it as an app from your browser.",
+  path: "/desktop/",
+});
 
 const APP_URL = "https://apnajoda.com/app/";
 
@@ -39,8 +42,9 @@ export default async function DesktopPage() {
           <article className="card">
             <h3>Install it (optional)</h3>
             <p>
-              In Chrome or Edge, click the install icon at the right of the address bar. Apnajoda then opens in its own
-              window, from your desktop or Start menu.
+              In Chrome or Edge, click the install icon at the right of the address bar. If you do not see it, open the
+              browser menu (the three dots) and choose Install Apnajoda. Apnajoda then opens in its own window, from
+              your desktop or Start menu.
             </p>
           </article>
           <article className="card">

@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 import SiteIcon, { type SiteIconName } from "@/components/SiteIcon";
 
-export const metadata: Metadata = {
-  title: "Safety",
+export const metadata = pageMetadata({
+  title: "Safety and verified profiles · Apnajoda",
   description:
     "How Apnajoda keeps members accountable: verified profiles, private chats, reporting that gets a response, and safety tips for meeting someone.",
-};
+  path: "/safety/",
+});
 
 const APPROACH: { icon: SiteIconName; eyebrow: string; title: string; text: string }[] = [
   {

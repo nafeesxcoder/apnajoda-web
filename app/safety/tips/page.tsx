@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Safety tips",
+export const metadata = pageMetadata({
+  title: "Safety tips · Apnajoda",
   description:
     "Safety tips for meeting someone you met on Apnajoda: what to share, how to spot warning signs, and how to plan a first meeting.",
-};
+  path: "/safety/tips/",
+});
 
 export default function SafetyTipsPage() {
   return (

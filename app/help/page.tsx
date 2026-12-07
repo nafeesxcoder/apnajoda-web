@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 import HelpSearch, { type HelpItem } from "@/components/HelpSearch";
 import SiteIcon, { type SiteIconName } from "@/components/SiteIcon";
 
-export const metadata: Metadata = {
-  title: "Help",
+export const metadata = pageMetadata({
+  title: "Help and support · Apnajoda",
   description:
     "Answers about your account, profile, verification, Plus and Pro, payments, safety, privacy and the app, with a search box.",
-};
+  path: "/help/",
+});
 
 type Category = {
   id: string;

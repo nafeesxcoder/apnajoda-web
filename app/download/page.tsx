@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Download",
-};
+export const metadata = pageMetadata({
+  title: "Download Apnajoda for Android · Apnajoda",
+  description:
+    "Get Apnajoda on Google Play for Android, or open it in your browser. Free to join, with optional Plus and Pro plans.",
+  path: "/download/",
+});
 
 const PLAY_URL = "https://play.google.com/store/apps/details?id=com.apnajoda.app";
 
