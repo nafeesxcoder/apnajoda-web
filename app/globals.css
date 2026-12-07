@@ -1,13 +1,19 @@
 :root {
-  --navy: #1f4e79;
-  --crimson: #b0245f;
-  --ink: #15123a;
-  --muted: #5d587a;
-  --line: rgba(31, 78, 121, 0.14);
-  --glass: rgba(255, 255, 255, 0.62);
-  --glass-edge: rgba(255, 255, 255, 0.9);
-  --brand: linear-gradient(120deg, #1f4e79 0%, #7a3b8f 50%, #b0245f 100%);
-  --shadow: 0 24px 48px -28px rgba(31, 78, 121, 0.35);
+  /* Ink Dusk: solid colours only, no gradients. Rose-beige is the one accent. */
+  --surface: #1c1a21;
+  --shape-large: #33242f;
+  --shape-small: #2b2631;
+  --navy: #ebe5e9;
+  --crimson: #c98aa3;
+  --accent: #c98aa3;
+  --accent-ink: #2a1a23;
+  --ink: #ebe5e9;
+  --muted: #a39aa6;
+  --line: rgba(255, 255, 255, 0.09);
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-edge: rgba(255, 255, 255, 0.09);
+  --brand: #c98aa3;
+  --shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.6);
 }
 
 * {
@@ -16,16 +22,17 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Mukta, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
   line-height: 1.6;
   color: var(--ink);
   min-height: 100vh;
-  background:
-    radial-gradient(60vw 50vw at 0% 0%, rgba(255, 196, 222, 0.75), transparent 70%),
-    radial-gradient(55vw 45vw at 100% 10%, rgba(205, 190, 255, 0.7), transparent 70%),
-    radial-gradient(70vw 55vw at 60% 100%, rgba(186, 220, 255, 0.75), transparent 70%),
-    #fdf8fc;
-  background-attachment: fixed;
+  background: var(--surface);
+  position: relative;
+  isolation: isolate;
+}
+
+html {
+  background: var(--surface);
 }
 
 a {
@@ -42,11 +49,40 @@ img {
 h1,
 h2,
 h3 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Mukta, sans-serif;
-  font-weight: 800;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
   color: var(--navy);
   line-height: 1.15;
   letter-spacing: -0.02em;
+}
+
+/* Accent word in a headline: rose italic, with a line that draws under it. */
+.hl {
+  position: relative;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.hl::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  height: 0.08em;
+  border-radius: 999px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: draw-line 1s cubic-bezier(0.6, 0, 0.2, 1) 0.9s forwards;
+}
+
+@keyframes draw-line {
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .wrap {
@@ -68,7 +104,7 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(28, 26, 33, 0.72);
   backdrop-filter: blur(16px) saturate(1.4);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
   border-bottom: 1px solid var(--line);
@@ -128,24 +164,24 @@ nav a:hover {
   display: inline-block;
   padding: 13px 24px;
   border-radius: 999px;
-  background: var(--brand);
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 14px 28px -14px rgba(122, 59, 143, 0.7);
+  box-shadow: 0 14px 28px -14px rgba(201, 138, 163, 0.45);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 18px 32px -14px rgba(122, 59, 143, 0.75);
+  box-shadow: 0 18px 32px -14px rgba(201, 138, 163, 0.55);
 }
 
 .button.secondary {
   background: var(--glass);
-  color: var(--navy);
+  color: var(--ink);
   border: 1px solid var(--glass-edge);
-  box-shadow: 0 8px 20px -16px rgba(31, 78, 121, 0.5);
+  box-shadow: 0 8px 20px -16px rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(10px);
 }
 
@@ -160,14 +196,14 @@ nav a:hover {
 }
 
 .button.gray {
-  background: rgba(31, 78, 121, 0.09);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--ink);
   box-shadow: none;
 }
 
 .button.dark {
   background: var(--navy);
-  box-shadow: 0 14px 28px -14px rgba(31, 78, 121, 0.75);
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.5);
 }
 
 .actions {
@@ -197,7 +233,7 @@ nav a:hover {
 .hero-full h1 {
   margin: 0;
   font-size: clamp(46px, 8.4vw, 118px);
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.04;
   padding-bottom: 0.12em;
@@ -246,14 +282,14 @@ nav a:hover {
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 18px;
   margin-top: 24px;
 }
 
 /* Frosted glass cards */
 .card {
-  padding: 28px;
+  padding: 18px 22px;
   border-radius: 26px;
   background: var(--glass);
   backdrop-filter: blur(16px) saturate(1.3);
@@ -296,6 +332,155 @@ nav a:hover {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* Product page: glass cards on a soft colour stage, so the blur shows */
+/* The wrapper is transparent: the small cards sit on the page itself, with no big card around them. */
+.glass-stage {
+  position: relative;
+  padding: 0;
+}
+
+.glass {
+  position: relative;
+  padding: 18px 22px;
+  border-radius: 26px;
+  background: var(--glass);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    0 30px 60px -30px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.glass p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.eyebrow,
+.glass .eyebrow {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+/* Small cards: a quiet numbered badge inside the card. Steps and plans already have their own label, so they skip it. */
+.cards {
+  counter-reset: card;
+}
+
+.card,
+.glass {
+  counter-increment: card;
+}
+
+.card {
+  position: relative;
+}
+
+.cards .card::before,
+.cards .glass::before {
+  content: counter(card, decimal-leading-zero);
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.cards .card h3,
+.cards .glass h3 {
+  padding-right: 44px;
+}
+
+.cards.flow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0;
+}
+
+.cards.flow .feature-card {
+  flex: 0 1 calc((100% - 36px) / 3);
+}
+
+.steps-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.steps-grid > .glass {
+  flex: 0 1 calc((100% - 54px) / 4);
+}
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.checks {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.checks li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.checks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--brand);
+}
+
+@media (max-width: 760px) {
+  .cards.flow .feature-card {
+    flex-basis: 100%;
+  }
+
+  .steps-grid,
+  .plan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .steps-grid > .glass {
+    flex-basis: 100%;
+  }
+
+  .glass-stage {
+    padding: 0;
+  }
 }
 
 /* Tables and FAQ */
@@ -345,8 +530,9 @@ details p {
 .statement {
   padding: 64px 20px;
   text-align: center;
+  font-family: var(--font-display), Georgia, serif;
   font-size: clamp(34px, 5vw, 60px);
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.03em;
   background: var(--brand);
@@ -376,24 +562,14 @@ details p {
   isolation: isolate;
 }
 
-.feature-media::before {
-  content: "";
-  position: absolute;
-  inset: 4% 8%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(176, 36, 95, 0.3), rgba(31, 78, 121, 0.12), transparent);
-  filter: blur(24px);
-  z-index: -1;
-}
-
 .feature-media img {
   width: 100%;
   max-width: 290px;
   height: auto;
   margin: 0 auto;
-  border: 7px solid #15123a;
+  border: 7px solid #0f0d13;
   border-radius: 40px;
-  box-shadow: 0 30px 50px -24px rgba(31, 78, 121, 0.5);
+  box-shadow: 0 30px 50px -24px rgba(0, 0, 0, 0.6);
 }
 
 .feature-row h2 {
@@ -446,8 +622,8 @@ details p {
 
 .band {
   padding: 26px 20px;
-  background: var(--brand);
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-ink);
   text-align: center;
   font-size: 15px;
   font-weight: 800;
@@ -463,7 +639,7 @@ details p {
 .site-footer {
   margin-top: 56px;
   padding: 32px 0 44px;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.03);
   border-top: 1px solid var(--line);
   font-size: 14px;
   color: var(--muted);
@@ -504,5 +680,648 @@ details p {
     max-width: 240px;
     border-width: 6px;
     border-radius: 34px;
+  }
+}
+
+/* Tablets: two steps in a line, so the four cards stay readable. */
+@media (max-width: 1000px) and (min-width: 761px) {
+  .steps-grid > .glass {
+    flex-basis: calc((100% - 18px) / 2);
+  }
+}
+
+/* Plan cards: a short tagline under the name, and a small note at the bottom with the renewal terms. */
+.plan-tagline {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.plan-note {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Motion: subtle, and switched off for people who ask for reduced motion. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes media-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes title-in {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hero-full h1 {
+  animation: title-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-note,
+.hero-actions {
+  animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
+}
+
+/* Cards, phone screens, headings and the statement lines rise in as they scroll into view. Browsers without scroll-driven animations just show them. */
+@supports (animation-timeline: view()) {
+  .card,
+  .glass {
+    animation: card-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+
+  .feature-media img {
+    animation: media-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 50%;
+  }
+
+  .block h2,
+  .block .intro .lead {
+    animation: card-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+
+  .statement p {
+    animation: card-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+/* Header links: a rose line slides in under the link on hover. */
+.bar nav > a,
+.nav-item > a {
+  position: relative;
+}
+
+.bar nav > a::after,
+.nav-item > a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.bar nav > a:hover::after,
+.bar nav > a:focus-visible::after,
+.nav-item:hover > a::after,
+.nav-item:focus-within > a::after {
+  transform: scaleX(1);
+}
+
+/* Band ticker: the same line twice, sliding left in a loop. */
+.marquee {
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 24s linear infinite;
+}
+
+.marquee-track p {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.marquee-track span {
+  padding-right: 2.4rem;
+}
+
+.marquee-track span::after {
+  content: "·";
+  padding-left: 2.4rem;
+}
+
+/* Hover: the cards lift a little, and the buttons press in when clicked. */
+.card,
+.glass {
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover,
+.glass:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 138, 163, 0.35);
+}
+
+.button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Icon tiles, two-column detail cards, and the comparison table in a glass panel. */
+.site-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  color: var(--accent);
+  background: rgba(201, 138, 163, 0.08);
+  border: 1px solid rgba(201, 138, 163, 0.28);
+  box-shadow: 0 0 0 5px rgba(201, 138, 163, 0.05);
+}
+
+.site-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.compare-wrap {
+  overflow-x: auto;
+}
+
+.compare-wrap table {
+  width: 100%;
+  min-width: 560px;
+  margin: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 760px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Header dropdown: opens on hover and on keyboard focus. Phones use the links on the Safety overview instead. */
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 20;
+  display: grid;
+  gap: 2px;
+  width: 290px;
+  margin-top: 14px;
+  padding: 10px;
+  border-radius: 20px;
+  background: rgba(28, 26, 33, 0.94);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+/* Invisible bridge, so the pointer can move from the link into the menu without closing it. */
+.nav-menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 16px;
+}
+
+.nav-item:hover .nav-menu,
+.nav-item:focus-within .nav-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.bar .nav-menu a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.bar .nav-menu a:hover,
+.bar .nav-menu a:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--crimson);
+}
+
+.nav-menu a small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .nav-menu {
+    display: none;
+  }
+}
+
+/* Long-form pages: a comfortable reading column with clear headings. */
+.prose {
+  max-width: 740px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.prose h1 {
+  margin-bottom: 14px;
+}
+
+.prose h2 {
+  margin: 52px 0 14px;
+  scroll-margin-top: 90px;
+}
+
+.prose h3 {
+  margin: 28px 0 8px;
+  font-size: 20px;
+  scroll-margin-top: 90px;
+}
+
+.prose p,
+.prose li {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.prose p {
+  margin: 0 0 16px;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+
+.prose li {
+  margin-bottom: 8px;
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+.prose .lead {
+  margin-bottom: 28px;
+}
+
+/* "On this page" index at the top of each guide. */
+.toc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin: 28px 0 8px;
+}
+
+.toc a {
+  display: block;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  color: var(--ink);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.toc a:hover {
+  color: var(--crimson);
+  border-color: rgba(201, 138, 163, 0.35);
+}
+
+/* Call-out box for the points people must not miss. */
+.callout {
+  margin: 28px 0;
+  padding: 20px 24px;
+  border-radius: 18px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.callout strong {
+  color: var(--accent);
+}
+
+/* Help center: search box, category headers, and labels that only screen readers hear. */
+.help-search {
+  max-width: 640px;
+  margin: 0 auto 8px;
+}
+
+.help-search input {
+  width: 100%;
+  padding: 16px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+.help-search input::placeholder {
+  color: var(--muted);
+}
+
+.help-search input:focus {
+  border-color: rgba(201, 138, 163, 0.5);
+  box-shadow: 0 0 0 4px rgba(201, 138, 163, 0.12);
+}
+
+.cat-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 56px;
+}
+
+.cat-head h2 {
+  margin: 0;
+}
+
+.cat-head .site-icon {
+  margin-bottom: 0;
+  flex: 0 0 auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Help center: one reading column, compact topic rows, and quiet answer lines instead of heavy bars. */
+.help-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.help-hero {
+  padding: 56px 0 30px;
+}
+
+.help-hero h1 {
+  margin: 10px 0 14px;
+}
+
+.help-page .help-search {
+  max-width: none;
+  margin: 0 0 44px;
+}
+
+.topic-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.topic-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.topic-row:hover {
+  border-color: rgba(201, 138, 163, 0.35);
+  transform: translateY(-2px);
+}
+
+.topic-row strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.topic-row small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.topic-row .topic-arrow {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.faq-head,
+.help-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.faq-head {
+  align-items: center;
+}
+
+.faq-head h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.faq-head .site-icon,
+.help-note .site-icon,
+.topic-row .site-icon {
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  border-radius: 13px;
+  flex: 0 0 auto;
+}
+
+.faq-head .site-icon svg,
+.help-note .site-icon svg,
+.topic-row .site-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.faq-section {
+  margin-top: 44px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 90px;
+}
+
+.faq-section > p.muted {
+  margin: 10px 0 8px;
+}
+
+.faq-list details {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.faq-list summary {
+  position: relative;
+  padding: 18px 36px 18px 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  list-style: none;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: "+";
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-54%);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.faq-list details[open] summary::after {
+  content: "–";
+}
+
+.faq-list details p {
+  margin: 0;
+  padding: 0 40px 20px 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.help-note {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+
+.help-note p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.help-note p strong {
+  color: var(--ink);
+}
+
+@media (max-width: 700px) {
+  .topic-list {
+    grid-template-columns: 1fr;
   }
 }

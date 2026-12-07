@@ -18,9 +18,76 @@ const FEATURES = [
     href: "#kundli",
   },
   {
-    title: "Chat, posts and games",
-    text: "Message your matches, share posts and stories, and play Ludo together in a room you both can join.",
+    title: "Chat",
+    text: "Message your matches directly from the app, once you have connected.",
     href: "#chat",
+  },
+  {
+    title: "Posts",
+    text: "Share posts with the people you match with, and like or comment on what they share.",
+    href: "#chat",
+  },
+  {
+    title: "Stories",
+    text: "Post a photo or a text story that stays up for 24 hours. Your matches can react or reply.",
+    href: "#chat",
+  },
+  {
+    title: "Games",
+    text: "Play games with a match in a room you both can join.",
+    href: "#chat",
+  },
+];
+
+const HOW = [
+  {
+    title: "Create your profile",
+    text: "Tell people who you are and what you are looking for.",
+  },
+  {
+    title: "Add your kundli",
+    text: "Optional. Add your kundli details to see Gun Milan compatibility.",
+  },
+  {
+    title: "Discover people",
+    text: "Like, pass or send a super like. Free members get 5 likes a day.",
+  },
+  {
+    title: "Match and talk",
+    text: "When you both like each other, it is a match, and you can send a message.",
+  },
+];
+
+const PLANS = [
+  {
+    name: "Free",
+    tagline: "Start here. Join, see people and match, with no payment.",
+    price: "₹0",
+    points: ["Create a profile and see people", "5 likes a day", "Match and chat"],
+    note: "Free to join and use.",
+  },
+  {
+    name: "Plus",
+    tagline: "For more likes, more reach, and to see who already likes you.",
+    price: "₹99 for 30 days",
+    points: [
+      "Unlimited likes",
+      "See everyone who liked you",
+      "Age filter",
+      "1 Boost and 2 Super Likes every week",
+    ],
+    note: "Renews every 30 days through Google Play. Cancel any time in Google Play.",
+  },
+  {
+    name: "Pro",
+    tagline: "For the most active members, with a blue tick once verified.",
+    price: "₹249 for 30 days",
+    points: [
+      "Everything in Plus",
+      "3 Boosts and 5 Super Likes every week",
+      "Blue tick once your selfie verification is approved",
+    ],
+    note: "Renews every 30 days through Google Play. Cancel any time in Google Play.",
   },
 ];
 
@@ -40,6 +107,21 @@ const SAFETY = [
   {
     title: "Real support",
     text: "Email contact@apnajoda.com. We reply within 24 hours, Monday to Saturday.",
+  },
+];
+
+const FAQ = [
+  {
+    q: "Is Apnajoda free?",
+    a: "Yes. You can create a profile, see people, like, match and chat for free. Plus and Pro are optional extras.",
+  },
+  {
+    q: "How do I get the blue tick?",
+    a: "Get Pro, then verify your selfie in the app. Once it is approved, the blue tick shows on your profile.",
+  },
+  {
+    q: "Where do I pay?",
+    a: "Payments are processed by Google Play, using the payment methods in your Google Play account. Premium is bought inside the Android app.",
   },
 ];
 
@@ -69,16 +151,18 @@ export default function ProductPage() {
 
       <section className="block" id="features">
         <div className="wrap">
-          <div className="cards">
-            {FEATURES.map((feature) => (
-              <article className="card" key={feature.title}>
-                <h3>{feature.title}</h3>
-                <p>{feature.text}</p>
-                <p style={{ marginTop: 14 }}>
-                  <a href={feature.href}>Learn more →</a>
-                </p>
-              </article>
-            ))}
+          <div className="glass-stage">
+            <div className="cards flow">
+              {FEATURES.map((feature) => (
+                <article className="glass feature-card" key={feature.title}>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.text}</p>
+                  <p style={{ marginTop: 14 }}>
+                    <a href={feature.href}>Learn more →</a>
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -87,6 +171,26 @@ export default function ProductPage() {
         <p>Serious people.</p>
         <p>Verified profiles.</p>
         <p>Family-minded matches.</p>
+      </section>
+
+      <section className="block" id="how">
+        <div className="wrap">
+          <div className="intro">
+            <h2>How it works</h2>
+            <p className="lead muted">From sign-up to your first match, in four steps.</p>
+          </div>
+          <div className="glass-stage">
+            <div className="steps-grid">
+              {HOW.map((step, index) => (
+                <article className="glass" key={step.title}>
+                  <p className="eyebrow">Step {index + 1}</p>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="block" id="find-people">
@@ -119,18 +223,65 @@ export default function ProductPage() {
         </div>
       </section>
 
-      <section className="block" id="chat">
+      <section className="block" id="match">
         <div className="wrap feature-row">
+          <div className="feature-text">
+            <h2>Matches</h2>
+            <p className="muted">
+              When two people like each other, Apnajoda shows a match screen. You can send a message straight away,
+              or keep swiping and come back to your matches later.
+            </p>
+          </div>
+          <div className="feature-media">
+            <img src="/screens/match.png" alt="A match screen in Apnajoda" width={540} height={960} />
+          </div>
+        </div>
+      </section>
+
+      <section className="block" id="chat">
+        <div className="wrap feature-row flip">
           <div className="feature-text">
             <h2>Chat, posts and games</h2>
             <p className="muted">
-              Chat with your matches, share posts and stories, and invite a match to a game of Ludo in a room you
-              both can join.
+              Chat with your matches, share posts and stories, and play games together in a room you both can
+              join.
             </p>
           </div>
           <div className="feature-media">
             <img src="/screens/chat.png" alt="A chat in Apnajoda" width={540} height={960} />
           </div>
+        </div>
+      </section>
+
+      <section className="block" id="plans">
+        <div className="wrap">
+          <div className="intro">
+            <h2>Free, Plus or Pro</h2>
+            <p className="lead muted">
+              Apnajoda is free to join and use. Plus and Pro are optional extras, bought inside the Android app
+              through Google Play.
+            </p>
+          </div>
+          <div className="glass-stage">
+            <div className="plan-grid">
+              {PLANS.map((plan) => (
+                <article className="glass" key={plan.name}>
+                  <h3>{plan.name}</h3>
+                  <p className="plan-tagline">{plan.tagline}</p>
+                  <p className="price">{plan.price}</p>
+                  <ul className="checks">
+                    {plan.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  <p className="plan-note">{plan.note}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+          <p className="muted small-note centered">
+            Prices are in Indian Rupees and include applicable GST. <a href="/plans/">Compare plans and boosts</a>
+          </p>
         </div>
       </section>
 
@@ -149,19 +300,13 @@ export default function ProductPage() {
       </section>
 
       <section className="block">
-        <div className="wrap feature-row flip">
+        <div className="wrap feature-row">
           <div className="feature-text">
             <h2>Why Apnajoda</h2>
             <p className="muted">
               Apnajoda is for people ready for a real relationship. We ask members to be honest about who they are
               and what they want, and we make it easy to report anyone who is not.
             </p>
-            <ol className="steps">
-              <li>Create your profile.</li>
-              <li>Add your kundli details if you want to.</li>
-              <li>Verify your selfie with Pro.</li>
-              <li>Start discovering people.</li>
-            </ol>
           </div>
           <div className="feature-media">
             <img src="/screens/profile.png" alt="A profile in Apnajoda" width={540} height={960} />
@@ -169,16 +314,17 @@ export default function ProductPage() {
         </div>
       </section>
 
-      <section className="block centered">
+      <section className="block">
         <div className="wrap">
-          <h2>Questions about how it works?</h2>
-          <div className="actions">
-            <a className="button secondary" href="/help/">
-              Read the help pages
-            </a>
-          </div>
+          <h2>Common questions</h2>
+          {FAQ.map((item) => (
+            <details key={item.q}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
           <p className="muted small-note">
-            Selfie verification is reviewed by our team. The blue tick is included with Pro.
+            More answers in the <a href="/help/">help pages</a>.
           </p>
         </div>
       </section>
