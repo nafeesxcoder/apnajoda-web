@@ -173,3 +173,75 @@ footer a {
   display: inline-block;
   margin-right: 14px;
 }
+
+/* Floating back to top: a round rose button at the bottom-right of every page. It rises in after the
+   reader scrolls down, and fades away when they scroll back up. */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #2a1a23;
+  box-shadow: 0 16px 30px -12px rgba(201, 138, 163, 0.7);
+  opacity: 0;
+  transform: translateY(18px) scale(0.85);
+  pointer-events: none;
+  text-decoration: none;
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.back-to-top.is-visible:hover,
+.back-to-top.is-visible:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 34px -12px rgba(201, 138, 163, 0.85);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.back-to-top svg {
+  width: 22px;
+  height: 22px;
+  animation: back-to-top-bob 2.4s ease-in-out infinite;
+}
+
+@keyframes back-to-top-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top,
+  .back-to-top svg {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .back-to-top {
+    right: 14px;
+    bottom: 16px;
+    width: 46px;
+    height: 46px;
+  }
+}

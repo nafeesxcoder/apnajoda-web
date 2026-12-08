@@ -30,14 +30,14 @@ const FEATURES: { icon: SiteIconName; title: string; text: string }[] = [
     text: "When two people like each other, Apnajoda shows a match screen, so you know the interest is mutual.",
   },
   {
-    icon: "chat",
-    title: "Chat",
-    text: "Message your matches directly from the app, once you have connected.",
-  },
-  {
     icon: "image",
     title: "Posts and stories",
     text: "Share posts with the people you match with. Stories stay up for 24 hours, and your matches can react or reply.",
+  },
+  {
+    icon: "chat",
+    title: "Chat",
+    text: "Message your matches directly from the app, once you have connected.",
   },
   {
     icon: "toggle",

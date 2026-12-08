@@ -250,6 +250,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 ))}
               </nav>
             ))}
+            <nav className="footer-col footer-social-col" aria-label="Social links">
+              <h2>Social</h2>
+              {SOCIAL.map((item) => (
+                <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer">
+                  {item.label}
+                </a>
+              ))}
+            </nav>
             <div className="footer-col footer-app">
               <h2>Get the app</h2>
               <AppQrCode url={PLAY_URL} />
@@ -272,18 +280,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 ))}
               </nav>
             </div>
-            <div className="footer-end">
-              <nav className="footer-social" aria-label="Social">
-                {SOCIAL.map((item) => (
-                  <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer">
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
           </div>
           <p className="footer-wordmark" aria-hidden="true">
             Apnajoda
+          </p>
+          <p className="footer-credit">
+            Powered by{" "}
+            <a href="https://uniqueweblayer.com/" target="_blank" rel="noopener noreferrer">
+              UniqueWebLayer
+            </a>
           </p>
         </footer>
         <BackToTop />

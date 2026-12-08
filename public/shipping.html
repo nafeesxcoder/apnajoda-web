@@ -87,5 +87,31 @@
         <a href="https://www.linkedin.com/company/apnajoda" rel="me noopener">LinkedIn</a>
       </p>
     </footer>
-  </body>
+  <a href="#top" class="back-to-top" id="back-to-top" aria-label="Back to top" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
+<script>
+(function () {
+  var button = document.getElementById("back-to-top");
+  var lastY = window.scrollY;
+  var frame = 0;
+  function update() {
+    frame = 0;
+    var y = window.scrollY;
+    if (y < 400) button.classList.remove("is-visible");
+    else if (y > lastY) button.classList.add("is-visible");
+    else if (y < lastY) button.classList.remove("is-visible");
+    lastY = y;
+    var shown = button.classList.contains("is-visible");
+    button.setAttribute("aria-hidden", String(!shown));
+    button.tabIndex = shown ? 0 : -1;
+  }
+  window.addEventListener("scroll", function () {
+    if (!frame) frame = window.requestAnimationFrame(update);
+  }, { passive: true });
+  button.addEventListener("click", function (event) {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
 </html>
