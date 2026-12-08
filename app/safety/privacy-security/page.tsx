@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -9,15 +10,25 @@ export const metadata = pageMetadata({
 
 export default function PrivacySecurityPage() {
   return (
-    <section className="block">
+    <>
+      <PageHero
+        eyebrow="Safety"
+        title="Privacy and security"
+        text={
+          <>
+            This guide explains what we collect for safety and verification, who we share it with, how long we keep
+            it, and what you can do about it. It is a plain summary. The full details are in our{" "}
+            <a href="/privacy.html">Privacy Policy</a>.
+          </>
+        }
+        image="/hero/heart-lock.jpg"
+        imageAlt="A heart with a lock on a keyboard"
+        imageWidth={235}
+        imageHeight={157}
+      />
+
+      <section className="block">
       <div className="wrap prose">
-        <p className="eyebrow">Safety</p>
-        <h1>Privacy and security</h1>
-        <p className="lead muted">
-          This guide explains what we collect for safety and verification, who we share it with, how long we keep it,
-          and what you can do about it. It is a plain summary. The full details are in our{" "}
-          <a href="/privacy.html">Privacy Policy</a>.
-        </p>
 
         <nav className="toc" aria-label="On this page">
           <a href="#selfie-verification">Selfie verification</a>
@@ -161,6 +172,7 @@ export default function PrivacySecurityPage() {
           has created an account, contact us and we will remove it.
         </p>
       </div>
-    </section>
+      </section>
+    </>
   );
 }

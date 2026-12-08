@@ -15,18 +15,21 @@ export default function NavLens() {
     let hideTimer = 0;
 
     const linkFrom = (target: EventTarget | null) => {
-      const link = target instanceof Element ? target.closest<HTMLElement>("a") : null;
+      // A dropdown's trigger is a <summary>, so the lens follows it too.
+      const link = target instanceof Element ? target.closest<HTMLElement>("a, summary") : null;
       return link && nav.contains(link) ? link : null;
     };
 
     // Measure the link relative to the nav, which is the lens's containing block.
+    // The bar can be scaled down while the page scrolls, so the measurements are divided by that scale.
     const place = (link: HTMLElement) => {
       const navBox = nav.getBoundingClientRect();
       const box = link.getBoundingClientRect();
-      lens.style.setProperty("--x", `${box.left - navBox.left}px`);
-      lens.style.setProperty("--y", `${box.top - navBox.top}px`);
-      lens.style.setProperty("--w", `${box.width}px`);
-      lens.style.setProperty("--h", `${box.height}px`);
+      const scale = nav.offsetWidth ? navBox.width / nav.offsetWidth : 1;
+      lens.style.setProperty("--x", `${(box.left - navBox.left) / scale}px`);
+      lens.style.setProperty("--y", `${(box.top - navBox.top) / scale}px`);
+      lens.style.setProperty("--w", `${box.width / scale}px`);
+      lens.style.setProperty("--h", `${box.height / scale}px`);
     };
 
     const show = (link: HTMLElement) => {
@@ -77,6 +80,11 @@ export default function NavLens() {
     const onResize = () => {
       if (current && lens.classList.contains("is-on")) place(current);
     };
+    // When the bar finishes shrinking or growing, the lens moves to the link's new place.
+    const bar = nav.closest<HTMLElement>(".bar");
+    const onBarTransitionEnd = (event: TransitionEvent) => {
+      if (event.target === bar && current && lens.classList.contains("is-on")) place(current);
+    };
 
     nav.addEventListener("pointerover", onPointerOver);
     nav.addEventListener("pointerleave", onPointerLeave);
@@ -86,8 +94,10 @@ export default function NavLens() {
     nav.addEventListener("focusout", onFocusOut);
     lens.addEventListener("animationend", onAnimationEnd);
     window.addEventListener("resize", onResize);
+    bar?.addEventListener("transitionend", onBarTransitionEnd);
 
     return () => {
+      bar?.removeEventListener("transitionend", onBarTransitionEnd);
       window.clearTimeout(hideTimer);
       nav.removeEventListener("pointerover", onPointerOver);
       nav.removeEventListener("pointerleave", onPointerLeave);

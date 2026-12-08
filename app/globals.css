@@ -146,6 +146,19 @@ h3 {
   -webkit-backdrop-filter: blur(22px) saturate(1.7);
   backdrop-filter: blur(22px) saturate(1.7);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -10px 22px -16px rgba(201, 138, 163, 0.35), var(--shadow);
+  /* Scrolling down shrinks the bar (see .site-header.is-compact). It scales from the top, so the
+     header keeps its height and the page below does not jump. */
+  transform-origin: 50% 0;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.site-header.is-compact .bar {
+  transform: scale(0.9);
+}
+
+/* The open phone menu is full width and must not be scaled, so the bar goes back to full size. */
+.menu-toggle:checked ~ .wrap .bar {
+  transform: none;
 }
 
 .brand {
@@ -1450,9 +1463,9 @@ body:has(#menu-toggle:checked) .back-to-top {
   }
 }
 
-/* Header links sit above the liquid lens (see .nav-lens below). */
+/* Header links sit above the liquid lens (see .nav-lens below). A dropdown trigger is a <summary>. */
 .bar nav > a,
-.nav-item > a {
+.nav-item > summary {
   position: relative;
   z-index: 1;
   display: inline-block;
@@ -1463,8 +1476,9 @@ body:has(#menu-toggle:checked) .back-to-top {
 
 .bar nav > a:hover,
 .bar nav > a:focus-visible,
-.nav-item:hover > a,
-.nav-item:focus-within > a {
+.nav-item > summary:hover,
+.nav-item > summary:focus-visible,
+.nav-item[open] > summary {
   color: var(--crimson);
   transform: translateY(-1px);
 }
@@ -1652,6 +1666,423 @@ body:has(#menu-toggle:checked) .back-to-top {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Page hero: text on one side, an app screen on the other, at the top of every page.
+   The text slides in from its own side, the screen slides in from the opposite side, then floats. */
+.page-hero {
+  padding: clamp(36px, 6vw, 80px) 0 clamp(40px, 6vw, 72px);
+  overflow: hidden;
+}
+
+.page-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 80px);
+  /* Room on both sides, so the text and the picture do not touch the edges of the screen. */
+  padding-inline: clamp(24px, 5vw, 96px);
+}
+
+.page-hero.is-image-left .page-hero-copy {
+  order: 2;
+}
+
+.page-hero.is-image-left .page-hero-visual {
+  order: 1;
+}
+
+.page-hero-copy h1 {
+  margin: 0;
+  font-size: clamp(38px, 4.8vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  padding-bottom: 0.1em;
+  background: var(--brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.page-hero-copy .lead {
+  margin: 20px 0 0;
+  max-width: 46ch;
+}
+
+.page-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 138, 163, 0.35);
+  background: rgba(201, 138, 163, 0.08);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page-hero-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: button-dot 2.4s ease-in-out infinite;
+}
+
+.page-hero-actions {
+  justify-content: flex-start;
+  margin-top: 32px;
+}
+
+.page-hero-note {
+  margin: 20px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.page-hero-copy > * {
+  animation: hero-from-left 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.page-hero-copy > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.page-hero-copy > :nth-child(3) {
+  animation-delay: 0.18s;
+}
+
+.page-hero-copy > :nth-child(4) {
+  animation-delay: 0.28s;
+}
+
+.page-hero-copy > :nth-child(5) {
+  animation-delay: 0.38s;
+}
+
+.page-hero.is-image-left .page-hero-copy > * {
+  animation-name: hero-from-right;
+}
+
+.page-hero-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 460px;
+  animation: hero-shot-from-right 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+
+.page-hero.is-image-left .page-hero-visual {
+  animation-name: hero-shot-from-left;
+}
+
+.page-hero-glow {
+  position: absolute;
+  inset: 8% 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 138, 163, 0.38), rgba(201, 138, 163, 0) 66%);
+  filter: blur(16px);
+  animation: hero-glow 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.page-hero-shot {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 420px);
+  height: auto;
+  border-radius: 28px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  animation: hero-float 6s ease-in-out 1.2s infinite;
+}
+
+@keyframes hero-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-shot-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(110px) rotate(7deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-shot-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-110px) rotate(-7deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(1.5deg);
+  }
+}
+
+@keyframes hero-glow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+/* Phones and tablets: the text comes first, centred, and the screen sits under it. */
+@media (max-width: 860px) {
+  .page-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-hero.is-image-left .page-hero-copy {
+    order: 1;
+  }
+
+  .page-hero.is-image-left .page-hero-visual {
+    order: 2;
+  }
+
+  .page-hero-copy {
+    text-align: center;
+  }
+
+  .page-hero-copy .lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .page-hero-actions {
+    justify-content: center;
+  }
+
+  .page-hero-visual {
+    min-height: 0;
+  }
+
+  .page-hero-shot {
+    width: min(70%, 260px);
+  }
+}
+
+/* Home hero: short copy on the left, a tilted stack of three photos on the right.
+   The copy slides in from the left, the stack slides in from the right and then floats gently.
+   On narrower screens the stack is scaled down with zoom, so it never overflows its column. */
+.home-hero {
+  padding: clamp(40px, 6vw, 80px) 0 clamp(48px, 6vw, 88px);
+  overflow: hidden;
+}
+
+.home-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 80px);
+  padding-inline: clamp(24px, 5vw, 96px);
+}
+
+.home-hero h1 {
+  margin: 0;
+  font-size: clamp(38px, 4.8vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+/* The approved hero uses the shimmer on its accent words alone, without the drawn underline. */
+.home-hero .hl::after {
+  display: none;
+}
+
+.home-hero-copy .lead {
+  margin: 20px 0 0;
+  max-width: 52ch;
+}
+
+.home-hero-points {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  max-width: 52ch;
+}
+
+.home-hero-points li {
+  position: relative;
+  padding-left: 24px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.home-hero-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #dca6c0, #b0245f);
+}
+
+.home-hero-points strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.home-hero-actions {
+  justify-content: flex-start;
+  margin-top: 32px;
+}
+
+.home-hero-note {
+  margin: 20px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.home-hero-copy > * {
+  animation: hero-from-left 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.home-hero-copy > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.home-hero-copy > :nth-child(3) {
+  animation-delay: 0.18s;
+}
+
+.home-hero-copy > :nth-child(4) {
+  animation-delay: 0.28s;
+}
+
+.home-hero-copy > :nth-child(5) {
+  animation-delay: 0.38s;
+}
+
+.home-hero-copy > :nth-child(6) {
+  animation-delay: 0.48s;
+}
+
+.home-hero-visual {
+  display: flex;
+  justify-content: center;
+  animation: hero-shot-from-right 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+
+.home-stack {
+  position: relative;
+  width: 520px;
+  height: 640px;
+  animation: home-stack-float 7s ease-in-out 1.3s infinite;
+}
+
+.home-stack img {
+  position: absolute;
+  object-fit: cover;
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.8);
+}
+
+.home-stack .hs-1 {
+  left: 0;
+  top: 120px;
+  width: 340px;
+  height: 440px;
+  transform: rotate(-9deg);
+}
+
+.home-stack .hs-2 {
+  left: 120px;
+  top: 40px;
+  width: 360px;
+  height: 470px;
+  transform: rotate(3deg);
+  z-index: 2;
+}
+
+.home-stack .hs-3 {
+  left: 200px;
+  top: 180px;
+  width: 300px;
+  height: 380px;
+  transform: rotate(12deg);
+}
+
+@keyframes home-stack-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1319px) {
+  .home-stack {
+    zoom: 0.85;
+  }
+}
+
+/* Tablets: the copy comes first and the stack sits under it. */
+@media (max-width: 1099px) {
+  .home-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-stack {
+    zoom: 0.8;
+  }
+}
+
+/* Phones. */
+@media (max-width: 860px) {
+  .home-stack {
+    zoom: 0.62;
   }
 }
 
@@ -1906,73 +2337,195 @@ body:has(#menu-toggle:checked) .back-to-top {
   }
 }
 
-/* Header dropdown: opens on hover and on keyboard focus. On phones it is a plain list inside the Menu. */
+/* Header dropdown: a card that opens when its link is clicked (components/NavMenus.tsx closes it again).
+   Each row has a numbered outline figure and slides in after the row above it. A rose spotlight
+   follows the pointer on the card (CardFx sets --mx and --my). On phones the same card opens
+   inside the Menu, under its link. */
+/* The site styles every <details> as a boxed panel. The header dropdown is not a box itself, so it resets that. */
 .nav-item {
   position: relative;
   display: flex;
   align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.nav-item > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.nav-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-item > summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.75;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), margin 0.35s ease;
+}
+
+.nav-item[open] > summary::after {
+  margin-top: 3px;
+  transform: rotate(-135deg);
 }
 
 .nav-menu {
   position: absolute;
   top: 100%;
   left: 50%;
+  translate: -50% 0;
   z-index: 20;
   display: grid;
   gap: 2px;
-  width: 290px;
+  width: 330px;
   margin-top: 14px;
-  padding: 10px;
-  border-radius: 20px;
-  background: rgba(28, 26, 33, 0.94);
+  padding: 10px 10px 12px;
+  border-radius: 22px;
+  border: 1px solid var(--glass-edge);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 45%), rgba(28, 26, 33, 0.95);
   backdrop-filter: blur(18px) saturate(1.3);
   -webkit-backdrop-filter: blur(18px) saturate(1.3);
-  border: 1px solid var(--glass-edge);
-  box-shadow: var(--shadow);
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, -6px);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  counter-reset: nav-row;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-/* Invisible bridge, so the pointer can move from the link into the menu without closing it. */
-.nav-menu::before {
+.nav-menu::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  top: -16px;
-  height: 16px;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(201, 138, 163, 0.2), transparent 70%);
 }
 
-.nav-item:hover .nav-menu,
-.nav-item:focus-within .nav-menu {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
+.nav-menu-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  padding: 6px 10px 10px;
+  border-bottom: 1px solid var(--glass-edge);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
-.bar .nav-menu a {
-  display: block;
-  padding: 10px 12px;
+.nav-menu-head span:last-child {
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.nav-menu a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: start;
+  padding: 10px;
   border-radius: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nav-menu a::before {
+  counter-increment: nav-row;
+  content: counter(nav-row, decimal-leading-zero);
+  grid-row: 1 / span 2;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--accent);
+  transition: -webkit-text-stroke-color 0.3s ease;
+}
+
+.nav-menu a:hover::before,
+.nav-menu a:focus-visible::before {
+  -webkit-text-stroke-color: var(--crimson);
+}
+
+.nav-menu a span {
+  grid-column: 2;
   font-size: 15px;
   font-weight: 600;
-  color: var(--ink);
-}
-
-.bar .nav-menu a:hover,
-.bar .nav-menu a:focus-visible {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--crimson);
+  line-height: 1.3;
 }
 
 .nav-menu a small {
-  display: block;
+  grid-column: 2;
   margin-top: 2px;
   font-size: 13px;
   font-weight: 400;
+  line-height: 1.4;
   color: var(--muted);
+}
+
+.nav-menu a:hover,
+.nav-menu a:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--crimson);
+  transform: translateX(4px);
+}
+
+/* Opening: the card unfolds from its top edge, then the rows come in one after another. */
+.nav-item[open] > .nav-menu {
+  animation: nav-card-open 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.nav-item[open] > .nav-menu a {
+  animation: nav-row-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--n, 0) * 60ms + 140ms);
+}
+
+@keyframes nav-card-open {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.94, 0.7);
+    clip-path: inset(0 0 100% 0 round 22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0 round 22px);
+  }
+}
+
+@keyframes nav-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Phones and tablets: the panel links. These sit after the desktop rules above, so they win over them. */
@@ -1981,8 +2534,7 @@ body:has(#menu-toggle:checked) .back-to-top {
     display: block;
   }
 
-  .bar nav > a,
-  .bar nav .nav-item > a {
+  .bar nav > a {
     display: block;
     padding: 14px 0;
     border-radius: 0;
@@ -1997,9 +2549,38 @@ body:has(#menu-toggle:checked) .back-to-top {
     transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s ease;
   }
 
+  .bar nav .nav-item > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--line);
+    background: none;
+    color: var(--ink);
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(26px, 7vw, 34px);
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s ease;
+  }
+
+  .nav-item > summary::after {
+    width: 11px;
+    height: 11px;
+    margin-left: 16px;
+    margin-top: -4px;
+  }
+
+  .nav-item[open] > summary::after {
+    margin-top: 4px;
+  }
+
   /* Each link waits a little longer than the one above it (--i is set per link in the markup). */
   .menu-toggle:checked ~ .wrap .bar nav > a,
-  .menu-toggle:checked ~ .wrap .bar nav .nav-item > a {
+  .menu-toggle:checked ~ .wrap .bar nav .nav-item > summary {
     opacity: 1;
     transform: none;
     transition-delay: calc(var(--i, 0) * 70ms + 260ms);
@@ -2007,55 +2588,56 @@ body:has(#menu-toggle:checked) .back-to-top {
 
   .bar nav > a:hover,
   .bar nav > a:focus-visible,
-  .nav-item:hover > a,
-  .nav-item:focus-within > a {
+  .nav-item > summary:hover,
+  .nav-item > summary:focus-visible,
+  .nav-item[open] > summary {
     background: none;
     color: var(--crimson);
     transform: none;
   }
 
-  /* Safety sub-links: an indented list under Safety. */
+  /* On phones the card sits inline under its link, with no spotlight and no heading row. */
   .nav-menu {
     position: static;
-    display: grid;
-    gap: 0;
+    translate: none;
     width: auto;
-    margin: 0 0 6px;
-    padding: 0 0 0 16px;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
+    margin: 4px 0 16px;
+    padding: 8px 10px 10px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 50%), rgba(255, 255, 255, 0.03);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
-  .nav-menu::before {
+  .nav-menu::after,
+  .nav-menu-head {
     display: none;
   }
 
-  .bar .nav-menu a {
-    display: block;
-    padding: 10px 0;
-    border-radius: 0;
-    font-family: var(--font-body), system-ui, sans-serif;
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--muted);
+  .nav-menu a {
+    padding: 11px 8px;
+    border-radius: 14px;
   }
 
-  .bar .nav-menu a:hover,
-  .bar .nav-menu a:focus-visible {
-    background: none;
-    color: var(--crimson);
+  .nav-menu a::before {
+    font-size: 18px;
+  }
+
+  .nav-menu a span {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
   }
 
   .nav-menu a small {
     display: none;
+  }
+
+  .nav-menu a:hover,
+  .nav-menu a:focus-visible {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--crimson);
   }
 }
 

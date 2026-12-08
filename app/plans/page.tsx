@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import { pageMetadata } from "@/lib/seo";
 
 import SiteIcon, { type SiteIconName } from "@/components/SiteIcon";
@@ -129,26 +130,31 @@ const BILLING: { icon: SiteIconName; title: string; text: string }[] = [
 export default function PlansPage() {
   return (
     <>
-      <section className="hero-full">
-        <div className="hero-main">
-          <h1>
+      <PageHero
+        eyebrow="Plans"
+        title={
+          <>
             Subscriptions
             <br />
             that fit how you date.
-          </h1>
-          <div className="actions hero-actions">
+          </>
+        }
+        text="Free to join and use. Plus and Pro are optional extras, bought inside the Android app through Google Play."
+        actions={
+          <>
             <a className="button dark big" href="#tiers">
               See the tiers
             </a>
             <a className="button gray big" href="/download/">
               Get the app
             </a>
-          </div>
-        </div>
-        <p className="hero-note">
-          Free to join and use. Plus and Pro are optional extras, bought inside the Android app through Google Play.
-        </p>
-      </section>
+          </>
+        }
+        image="/hero/laptop-heart.jpg"
+        imageAlt="A laptop with hearts on the screen"
+        imageWidth={735}
+        imageHeight={490}
+      />
 
       <section className="block" id="tiers">
         <div className="wrap">

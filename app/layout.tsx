@@ -5,7 +5,9 @@ import type { CSSProperties, ReactNode } from "react";
 import AppQrCode from "@/components/AppQrCode";
 import BackToTop from "@/components/BackToTop";
 import CardFx from "@/components/CardFx";
+import HeaderScroll from "@/components/HeaderScroll";
 import NavLens from "@/components/NavLens";
+import NavMenus from "@/components/NavMenus";
 import SiteIcon, { type SiteIconName } from "@/components/SiteIcon";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
@@ -171,19 +173,21 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <span className="nav-lens" aria-hidden="true" />
                 {NAV.map((item, index) =>
                   item.children ? (
-                    <div className="nav-item" key={item.href} style={{ "--i": index } as CSSProperties}>
-                      <a href={item.href} aria-haspopup="true">
-                        {item.label}
-                      </a>
-                      <div className="nav-menu">
-                        {item.children.map((child) => (
-                          <a key={child.href} href={child.href}>
+                    <details className="nav-item" key={item.href} style={{ "--i": index } as CSSProperties}>
+                      <summary>{item.label}</summary>
+                      <div className="nav-menu" data-fx="spot">
+                        <div className="nav-menu-head">
+                          <span>{item.label}</span>
+                          <span>{item.children.length} pages</span>
+                        </div>
+                        {item.children.map((child, childIndex) => (
+                          <a key={child.href} href={child.href} style={{ "--n": childIndex } as CSSProperties}>
                             <span>{child.label}</span>
                             <small>{child.note}</small>
                           </a>
                         ))}
                       </div>
-                    </div>
+                    </details>
                   ) : (
                     <a key={item.href} href={item.href} style={{ "--i": index } as CSSProperties}>
                       {item.label}
@@ -207,6 +211,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </div>
         </header>
         <NavLens />
+        <HeaderScroll />
+        <NavMenus />
         <CardFx />
         {/* Closes the phone panel when a link is tapped or Escape is pressed. */}
         <script

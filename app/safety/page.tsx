@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import { pageMetadata } from "@/lib/seo";
 
 import SiteIcon, { type SiteIconName } from "@/components/SiteIcon";
@@ -66,27 +67,32 @@ const GUIDES: { icon: SiteIconName; href: string; title: string; text: string }[
 export default function SafetyPage() {
   return (
     <>
-      <section className="hero-full">
-        <div className="hero-main">
-          <h1>
+      <PageHero
+        eyebrow="Safety"
+        title={
+          <>
             Safety comes first,
             <br />
             on the app and off it.
-          </h1>
-          <div className="actions hero-actions">
+          </>
+        }
+        text="Verified profiles, private chats and reporting that gets a response. Here is how we keep members accountable, and how you can stay in control."
+        actions={
+          <>
             <a className="button dark big" href="/safety/tips/">
               Read the safety tips
             </a>
             <a className="button gray big" href="/safety/reporting/">
               How reporting works
             </a>
-          </div>
-        </div>
-        <p className="hero-note">
-          Verified profiles, private chats and reporting that gets a response. Here is how we keep members accountable,
-          and how you can stay in control.
-        </p>
-      </section>
+          </>
+        }
+        image="/hero/heart-door.jpg"
+        imageAlt="A red heart with its door open"
+        imageWidth={736}
+        imageHeight={729}
+        imageSide="left"
+      />
 
       <section className="band">
         <p>Verified · Private · Reported · Supported</p>

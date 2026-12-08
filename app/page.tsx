@@ -189,25 +189,69 @@ export default function Home() {
     <>
       <LegacyLinkRedirect />
 
-      <section className="hero-full">
-        <div className="hero-main">
-          <h1>
-            Serious, verified
-            <br />
-            dating <em className="hl">for India.</em>
-          </h1>
-          <div className="actions hero-actions">
-            <a className="button gray big" href="/download/">
-              Get the app
-            </a>
-            <a className="button dark big" href="/app/">
-              Create account
-            </a>
+      <section className="home-hero">
+        <div className="wrap home-hero-grid">
+          <div className="home-hero-copy">
+            <p className="page-hero-eyebrow">Serious people · Family-minded</p>
+            <h1>
+              Serious, verified
+              <br />
+              dating <em className="hl">for India.</em>
+            </h1>
+            <p className="lead muted">
+              Apnajoda is a dating app for people who want a serious relationship and a match their
+              family can respect. Find people you like, check kundli compatibility, and start a
+              conversation only once it is a mutual match.
+            </p>
+            <ul className="home-hero-points">
+              <li>
+                <strong>Kundli matching.</strong> See Gun Milan compatibility before you start talking.
+              </li>
+              <li>
+                <strong>Mutual matches only.</strong> You can message a member once you both like each
+                other.
+              </li>
+              <li>
+                <strong>Private by default.</strong> Profiles, posts, stories and chats are not indexed
+                by search engines.
+              </li>
+            </ul>
+            <div className="actions home-hero-actions">
+              <a className="button big" href="/download/">
+                Get the app
+              </a>
+              <a className="button gray big" href="/app/">
+                Create account
+              </a>
+            </div>
+            <p className="home-hero-note">Available on Google Play. Free members get 5 likes a day.</p>
+          </div>
+          <div className="home-hero-visual">
+            <div className="home-stack">
+              <img
+                className="hs-1"
+                src="/hero/couple-laptops.jpg"
+                alt="A man and a woman using laptops"
+                width={648}
+                height={432}
+              />
+              <img
+                className="hs-3"
+                src="/hero/phones-love.jpg"
+                alt="Two people messaging each other on their phones"
+                width={736}
+                height={736}
+              />
+              <img
+                className="hs-2"
+                src="/hero/woman-messaging.jpg"
+                alt="A woman smiling while she messages on her phone"
+                width={736}
+                height={736}
+              />
+            </div>
           </div>
         </div>
-        <p className="hero-note">
-          Someone on Apnajoda might be your next serious match. <a href="#product">Find out how ↓</a>
-        </p>
       </section>
 
       <section className="statement">

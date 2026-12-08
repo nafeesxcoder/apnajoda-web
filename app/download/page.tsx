@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -11,12 +12,31 @@ const PLAY_URL = "https://play.google.com/store/apps/details?id=com.apnajoda.app
 
 export default function DownloadPage() {
   return (
-    <section className="block">
-      <div className="wrap">
-        <h1>Download Apnajoda</h1>
-        <p className="lead muted">Choose how you want to use Apnajoda.</p>
+    <>
+      <PageHero
+        eyebrow="Download"
+        title="Download Apnajoda"
+        text="Choose how you want to use Apnajoda."
+        actions={
+          <>
+            <a className="button" href={PLAY_URL}>
+              Get it on Google Play
+            </a>
+            <a className="button secondary" href="/app/">
+              Open in browser
+            </a>
+          </>
+        }
+        image="/hero/phones-love.jpg"
+        imageAlt="Two cartoon people with phones, saying I love you and I miss you"
+        imageWidth={736}
+        imageHeight={736}
+        imageSide="left"
+      />
 
-        <div className="cards">
+      <section className="block">
+        <div className="wrap">
+          <div className="cards">
           <article className="card">
             <h3>Android app</h3>
             <p>Get the app on Google Play. Plus and Pro are bought inside the app through Google Play.</p>
@@ -42,8 +62,9 @@ export default function DownloadPage() {
               <a href="/desktop/">How to install on a computer</a>
             </p>
           </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

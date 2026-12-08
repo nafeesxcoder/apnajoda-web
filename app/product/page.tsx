@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -131,26 +132,33 @@ const FAQ = [
 export default function ProductPage() {
   return (
     <>
-      <section className="hero-full">
-        <div className="hero-main">
-          <h1>
+      <PageHero
+        eyebrow="Product"
+        title={
+          <>
             Dating with
             <br />
             real intent.
-          </h1>
-          <div className="actions hero-actions">
+          </>
+        }
+        text="Verified members, family-minded matches, one app."
+        actions={
+          <>
             <a className="button gray big" href="/download/">
               Get the app
             </a>
             <a className="button dark big" href="/app/">
               Create account
             </a>
-          </div>
-        </div>
-        <p className="hero-note">
-          Verified members, family-minded matches, one app. <a href="#features">See how it works ↓</a>
-        </p>
-      </section>
+          </>
+        }
+        note={<a href="#features">See how it works ↓</a>}
+        image="/hero/woman-messaging.jpg"
+        imageAlt="A woman messaging on her phone and thinking of a match"
+        imageWidth={736}
+        imageHeight={736}
+        imageSide="left"
+      />
 
       <section className="block" id="features">
         <div className="wrap">

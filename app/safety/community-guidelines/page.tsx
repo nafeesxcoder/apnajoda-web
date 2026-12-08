@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -9,15 +10,20 @@ export const metadata = pageMetadata({
 
 export default function CommunityGuidelinesPage() {
   return (
-    <section className="block">
+    <>
+      <PageHero
+        eyebrow="Safety"
+        title="Community guidelines"
+        text="These guidelines explain how members should behave on Apnajoda, what is not allowed, and what happens when someone breaks the rules. They sit alongside our Terms of Service, and where the two overlap, the Terms apply."
+        image="/hero/phones-love.jpg"
+        imageAlt="Two cartoon people with phones"
+        imageWidth={736}
+        imageHeight={736}
+        imageSide="left"
+      />
+
+      <section className="block">
       <div className="wrap prose">
-        <p className="eyebrow">Safety</p>
-        <h1>Community guidelines</h1>
-        <p className="lead muted">
-          These guidelines explain how members should behave on Apnajoda, what is not allowed, and what happens when
-          someone breaks the rules. They sit alongside our Terms of Service, and where the two overlap, the Terms
-          apply.
-        </p>
 
         <nav className="toc" aria-label="On this page">
           <a href="#who-can-join">Who can join</a>
@@ -113,6 +119,7 @@ export default function CommunityGuidelinesPage() {
           <a href="/safety/privacy-security/">privacy and security</a> guide.
         </p>
       </div>
-    </section>
+      </section>
+    </>
   );
 }

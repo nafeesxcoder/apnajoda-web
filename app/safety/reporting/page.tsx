@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -9,14 +10,20 @@ export const metadata = pageMetadata({
 
 export default function ReportingPage() {
   return (
-    <section className="block">
+    <>
+      <PageHero
+        eyebrow="Safety"
+        title="Reporting and blocking"
+        text="You can report or block a member, a post, a story or a message from inside the app. This guide explains how to do it, what the reasons mean, and what happens after you send a report."
+        image="/hero/help.jpg"
+        imageAlt="We can help, written on a chalkboard"
+        imageWidth={482}
+        imageHeight={350}
+        imageSide="left"
+      />
+
+      <section className="block">
       <div className="wrap prose">
-        <p className="eyebrow">Safety</p>
-        <h1>Reporting and blocking</h1>
-        <p className="lead muted">
-          You can report or block a member, a post, a story or a message from inside the app. This guide explains how
-          to do it, what the reasons mean, and what happens after you send a report.
-        </p>
 
         <nav className="toc" aria-label="On this page">
           <a href="#how-to-report">How to report</a>
@@ -104,6 +111,7 @@ export default function ReportingPage() {
           </p>
         </div>
       </div>
-    </section>
+      </section>
+    </>
   );
 }

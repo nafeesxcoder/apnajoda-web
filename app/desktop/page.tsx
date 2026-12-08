@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import { pageMetadata } from "@/lib/seo";
 import QRCode from "qrcode";
 
@@ -19,22 +20,25 @@ export default async function DesktopPage() {
   });
 
   return (
-    <section className="block">
-      <div className="wrap">
-        <div className="intro">
-          <h1>Apnajoda on your computer</h1>
-          <p className="lead muted">
-            Apnajoda runs in any modern browser, so you do not need to download anything to use it on a laptop or
-            desktop.
-          </p>
-          <div className="actions">
-            <a className="button" href="/app/">
-              Open in browser
-            </a>
-          </div>
-        </div>
+    <>
+      <PageHero
+        eyebrow="Computer"
+        title="Apnajoda on your computer"
+        text="Apnajoda runs in any modern browser, so you do not need to download anything to use it on a laptop or desktop."
+        actions={
+          <a className="button" href="/app/">
+            Open in browser
+          </a>
+        }
+        image="/hero/laptop-heart.jpg"
+        imageAlt="A laptop with hearts on the screen"
+        imageWidth={735}
+        imageHeight={490}
+      />
 
-        <div className="cards">
+      <section className="block">
+        <div className="wrap">
+          <div className="cards">
           <article className="card">
             <h3>Open it in your browser</h3>
             <p>Click Open in browser and sign in to your Apnajoda account.</p>
@@ -52,8 +56,9 @@ export default async function DesktopPage() {
             <p>Scan this code with your phone camera to open the same address there.</p>
             <div className="qr" dangerouslySetInnerHTML={{ __html: qr }} />
           </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

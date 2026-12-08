@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -9,14 +10,19 @@ export const metadata = pageMetadata({
 
 export default function SafetyTipsPage() {
   return (
-    <section className="block">
+    <>
+      <PageHero
+        eyebrow="Safety"
+        title="Safety tips"
+        text="Meeting someone from an app can be exciting and a little uncertain. These tips cover each stage, from your first look at a profile to the day you meet, so you stay in control at every step."
+        image="/hero/couple-laptops.jpg"
+        imageAlt="A man and a woman using laptops"
+        imageWidth={648}
+        imageHeight={432}
+      />
+
+      <section className="block">
       <div className="wrap prose">
-        <p className="eyebrow">Safety</p>
-        <h1>Safety tips</h1>
-        <p className="lead muted">
-          Meeting someone from an app can be exciting and a little uncertain. These tips cover each stage, from your
-          first look at a profile to the day you meet, so you stay in control at every step.
-        </p>
 
         <nav className="toc" aria-label="On this page">
           <a href="#before-you-match">Before you match</a>
@@ -124,6 +130,7 @@ export default function SafetyTipsPage() {
           about you in <a href="/safety/privacy-security/">Privacy and security</a>.
         </p>
       </div>
-    </section>
+      </section>
+    </>
   );
 }

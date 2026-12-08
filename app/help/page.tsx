@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import { pageMetadata } from "@/lib/seo";
 
 import HelpSearch, { type HelpItem } from "@/components/HelpSearch";
@@ -371,13 +372,15 @@ export default function HelpPage() {
 
   return (
     <>
-      <div className="help-page help-hero">
-        <p className="eyebrow">Support</p>
-        <h1>How can we help?</h1>
-        <p className="lead muted">
-          Answers about your account, your profile, Plus and Pro, payments, safety, privacy and the app.
-        </p>
-      </div>
+      <PageHero
+        eyebrow="Support"
+        title="How can we help?"
+        text="Answers about your account, your profile, Plus and Pro, payments, safety, privacy and the app."
+        image="/hero/help.jpg"
+        imageAlt="We can help, written on a chalkboard"
+        imageWidth={482}
+        imageHeight={350}
+      />
 
       <HelpSearch items={SEARCH_ITEMS}>{browse}</HelpSearch>
     </>
