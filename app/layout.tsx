@@ -253,7 +253,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <h2>Get the app</h2>
               <AppQrCode url={PLAY_URL} />
               <p>Scan the code with your phone camera to install Apnajoda from Google Play.</p>
-              <a href={PLAY_URL} target="_blank" rel="noopener noreferrer">
+              <a className="footer-chip footer-store" href={PLAY_URL} target="_blank" rel="noopener noreferrer">
+                <SiteIcon name="play" />
                 Google Play
               </a>
               <a href="/desktop/">Use it on a computer</a>

@@ -33,6 +33,9 @@ body {
 
 html {
   background: var(--surface);
+  /* The browser's own scrollbar follows the dark theme, so no white strip shows beside the footer. */
+  color-scheme: dark;
+  scrollbar-color: #4a3b47 var(--surface);
 }
 
 a {
@@ -872,6 +875,11 @@ details p {
   max-width: none;
   font-size: 12px;
   letter-spacing: 0.04em;
+}
+
+/* The Google Play chip sits at the start of its column, as wide as its text. */
+.site-footer .footer-store {
+  justify-self: start;
 }
 
 /* Column numbers: 01 Product, 02 Safety, 03 Help, 04 Get the app. */

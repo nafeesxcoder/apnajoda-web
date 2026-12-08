@@ -33,7 +33,8 @@ export type SiteIconName =
   | "image"
   | "calendar"
   | "phone"
-  | "monitor";
+  | "monitor"
+  | "play";
 
 // One stroke weight and one 24px grid for every icon, so they read as a single set.
 const SHAPES: Record<SiteIconName, ReactNode> = {
@@ -277,6 +278,8 @@ const SHAPES: Record<SiteIconName, ReactNode> = {
       <path d="M9 20h6M12 16v4" />
     </>
   ),
+  // Google Play: a play triangle, the mark of the Play Store.
+  play: <path d="M6 3.8v16.4c0 .7.8 1.1 1.4.7l12.3-8.2c.5-.4.5-1.1 0-1.4L7.4 3.1C6.8 2.7 6 3.1 6 3.8z" />,
 };
 
 export default function SiteIcon({ name }: { name: SiteIconName }) {
