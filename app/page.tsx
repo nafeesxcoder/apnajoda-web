@@ -2,6 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 
 import { LegacyLinkRedirect } from "@/components/LegacyLinkRedirect";
 import SiteIcon, { type SiteIconName } from "@/components/SiteIcon";
+import type { CSSProperties } from "react";
 
 export const metadata = pageMetadata({
   title: "Apnajoda: serious, verified dating for India",
@@ -160,7 +161,13 @@ const SAFETY: { icon: SiteIconName; title: string; text: string }[] = [
   },
 ];
 
-const BAND_WORDS = ["Verified", "Serious", "Private", "Family-minded"];
+// Each word in the moving band carries its icon.
+const BAND_ITEMS: { icon: SiteIconName; word: string }[] = [
+  { icon: "verified", word: "Verified" },
+  { icon: "shield", word: "Serious" },
+  { icon: "lock", word: "Private" },
+  { icon: "heart", word: "Family-minded" },
+];
 
 const FAQ: { q: string; a: string }[] = [
   {
@@ -387,13 +394,19 @@ export default function Home() {
         <div className="marquee">
           <div className="marquee-track">
             <p>
-              {BAND_WORDS.map((word) => (
-                <span key={word}>{word}</span>
+              {BAND_ITEMS.map((item, index) => (
+                <span key={item.word} className="band-item" style={{ "--i": index } as CSSProperties}>
+                  <SiteIcon name={item.icon} />
+                  {item.word}
+                </span>
               ))}
             </p>
             <p aria-hidden="true">
-              {BAND_WORDS.map((word) => (
-                <span key={word}>{word}</span>
+              {BAND_ITEMS.map((item, index) => (
+                <span key={item.word} className="band-item" style={{ "--i": index } as CSSProperties}>
+                  <SiteIcon name={item.icon} />
+                  {item.word}
+                </span>
               ))}
             </p>
           </div>

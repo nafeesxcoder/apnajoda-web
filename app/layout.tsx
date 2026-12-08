@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
+import AppQrCode from "@/components/AppQrCode";
+import NavLens from "@/components/NavLens";
+import SiteIcon, { type SiteIconName } from "@/components/SiteIcon";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 import "./globals.css";
@@ -92,6 +95,16 @@ const LEGAL: FooterLink[] = [
   { href: "/pricing.html", label: "Pricing" },
 ];
 
+const PLAY_URL = "https://play.google.com/store/apps/details?id=com.apnajoda.app";
+
+// Short promises shown as chips across the top of the footer.
+const TRUST: { icon: SiteIconName; label: string }[] = [
+  { icon: "verified", label: "Verified profiles" },
+  { icon: "lock", label: "Private by default" },
+  { icon: "heart", label: "Family-minded" },
+  { icon: "pin", label: "Made in India" },
+];
+
 const SOCIAL: FooterLink[] = [
   { href: "https://www.instagram.com/apnajoda", label: "Instagram" },
   { href: "https://www.facebook.com/apnajoda", label: "Facebook" },
@@ -121,6 +134,18 @@ const STRUCTURED_DATA = [
     url: `${SITE_URL}/`,
     inLanguage: "en-IN",
   },
+  // Every footer link as a numbered list, so search engines see the site's main sections together.
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Apnajoda site navigation",
+    itemListElement: FOOTER_COLUMNS.flatMap((column) => column.links).map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.label,
+      url: `${SITE_URL}${item.href}`,
+    })),
+  },
 ];
 
 const YEAR = new Date().getFullYear();
@@ -133,50 +158,89 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, "\\u003c") }}
         />
-        <header className="site-header">
-          <div className="wrap bar">
-            <a className="brand" href="/">
-              <img src="/apnajoda-logo-rose.png" alt="Apnajoda" width={160} height={46} />
-            </a>
-            <nav aria-label="Main">
-              {NAV.map((item) =>
-                item.children ? (
-                  <div className="nav-item" key={item.href}>
-                    <a href={item.href} aria-haspopup="true">
+        <header className="site-header" id="top">
+          {/* Phones and tablets: the menu icon toggles this checkbox, so the panel opens without JavaScript. */}
+          <input id="menu-toggle" className="menu-toggle" type="checkbox" />
+          <div className="wrap">
+            <div className="bar">
+              <a className="brand" href="/">
+                <img src="/apnajoda-logo-rose.png" alt="Apnajoda" width={160} height={46} />
+              </a>
+              <nav aria-label="Main">
+                <span className="nav-lens" aria-hidden="true" />
+                {NAV.map((item, index) =>
+                  item.children ? (
+                    <div className="nav-item" key={item.href} style={{ "--i": index } as CSSProperties}>
+                      <a href={item.href} aria-haspopup="true">
+                        {item.label}
+                      </a>
+                      <div className="nav-menu">
+                        {item.children.map((child) => (
+                          <a key={child.href} href={child.href}>
+                            <span>{child.label}</span>
+                            <small>{child.note}</small>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <a key={item.href} href={item.href} style={{ "--i": index } as CSSProperties}>
                       {item.label}
                     </a>
-                    <div className="nav-menu">
-                      {item.children.map((child) => (
-                        <a key={child.href} href={child.href}>
-                          <span>{child.label}</span>
-                          <small>{child.note}</small>
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <a key={item.href} href={item.href}>
-                    {item.label}
-                  </a>
-                ),
-              )}
-            </nav>
-            <a className="button small log-in" href="/app/?login=1">
-              Log in
-            </a>
+                  ),
+                )}
+              </nav>
+              <div className="bar-end">
+                <a className="button small log-in" href="/app/?login=1">
+                  Log in
+                </a>
+                <label className="menu-button" htmlFor="menu-toggle" aria-label="Open menu">
+                  <span className="burger" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                </label>
+              </div>
+            </div>
           </div>
         </header>
+        <NavLens />
+        {/* Closes the phone panel when a link is tapped or Escape is pressed. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.addEventListener('click',function(e){var t=document.getElementById('menu-toggle');if(t&&t.checked&&e.target.closest&&e.target.closest('.bar nav a')){t.checked=false}});document.addEventListener('keydown',function(e){var t=document.getElementById('menu-toggle');if(t&&e.key==='Escape'){t.checked=false}});",
+          }}
+        />
         <main>{children}</main>
         <footer className="site-footer">
+          <div className="wrap footer-chips" role="list" aria-label="What Apnajoda stands for">
+            {TRUST.map((item) => (
+              <span key={item.label} className="footer-chip" role="listitem">
+                <SiteIcon name={item.icon} />
+                {item.label}
+              </span>
+            ))}
+          </div>
           <div className="wrap footer-grid">
             <div className="footer-brand">
               <a className="brand" href="/">
                 <img src="/apnajoda-logo-rose.png" alt="Apnajoda" width={160} height={46} />
               </a>
-              <p>Serious, verified dating for India. Private by default, for people who are looking for something real.</p>
+              <p className="footer-lede">
+                Apnajoda is a dating app for serious relationships in India, with verified members, kundli matching and
+                private profiles.
+              </p>
+              <address className="footer-address">
+                Operated by Nafees Ahmad (Proprietor)
+                <br />
+                Bareilly, Uttar Pradesh, India
+              </address>
+              <p className="footer-currency">English · Prices in Indian rupees (INR)</p>
             </div>
             {FOOTER_COLUMNS.map((column) => (
-              <nav key={column.title} className="footer-col" aria-label={column.title}>
+              <nav key={column.title} className="footer-col" aria-label={`${column.title} links`}>
                 <h2>{column.title}</h2>
                 {column.links.map((item) => (
                   <a key={item.href} href={item.href}>
@@ -185,12 +249,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 ))}
               </nav>
             ))}
+            <div className="footer-col footer-app">
+              <h2>Get the app</h2>
+              <AppQrCode url={PLAY_URL} />
+              <p>Scan the code with your phone camera to install Apnajoda from Google Play.</p>
+              <a href={PLAY_URL} target="_blank" rel="noopener noreferrer">
+                Google Play
+              </a>
+              <a href="/desktop/">Use it on a computer</a>
+            </div>
           </div>
           <div className="wrap footer-bottom">
             <div className="footer-legal">
-              <p>
-                © {YEAR} Apnajoda. Operated by Nafees Ahmad (Proprietor), Bareilly, Uttar Pradesh, India.
-              </p>
+              <p>© {YEAR} Apnajoda. All rights reserved.</p>
               <nav aria-label="Legal">
                 {LEGAL.map((item) => (
                   <a key={item.href} href={item.href}>
@@ -199,14 +270,25 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 ))}
               </nav>
             </div>
-            <nav className="footer-social" aria-label="Social">
-              {SOCIAL.map((item) => (
-                <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer">
-                  {item.label}
-                </a>
-              ))}
-            </nav>
+            <div className="footer-end">
+              <nav className="footer-social" aria-label="Social">
+                {SOCIAL.map((item) => (
+                  <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer">
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+              <a className="footer-top" href="#top">
+                Back to top
+                <span className="footer-top-arrow" aria-hidden="true">
+                  ↑
+                </span>
+              </a>
+            </div>
           </div>
+          <p className="footer-wordmark" aria-hidden="true">
+            Apnajoda
+          </p>
         </footer>
       </body>
     </html>
