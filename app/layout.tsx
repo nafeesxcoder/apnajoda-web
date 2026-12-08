@@ -3,6 +3,7 @@ import { Fraunces, Manrope } from "next/font/google";
 import type { CSSProperties, ReactNode } from "react";
 
 import AppQrCode from "@/components/AppQrCode";
+import BackToTop from "@/components/BackToTop";
 import NavLens from "@/components/NavLens";
 import SiteIcon, { type SiteIconName } from "@/components/SiteIcon";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -279,18 +280,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                   </a>
                 ))}
               </nav>
-              <a className="footer-top" href="#top">
-                Back to top
-                <span className="footer-top-arrow" aria-hidden="true">
-                  ↑
-                </span>
-              </a>
             </div>
           </div>
           <p className="footer-wordmark" aria-hidden="true">
             Apnajoda
           </p>
         </footer>
+        <BackToTop />
       </body>
     </html>
   );
