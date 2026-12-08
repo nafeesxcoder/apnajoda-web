@@ -1,24 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Bricolage_Grotesque, Outfit } from "next/font/google";
 import type { CSSProperties, ReactNode } from "react";
 
 import AppQrCode from "@/components/AppQrCode";
 import BackToTop from "@/components/BackToTop";
+import CardFx from "@/components/CardFx";
 import NavLens from "@/components/NavLens";
 import SiteIcon, { type SiteIconName } from "@/components/SiteIcon";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 import "./globals.css";
 
-// Fraunces for headings (soft, editorial serif); Manrope for body text and buttons.
-const display = Fraunces({
+// Bricolage Grotesque for headings (a bold, slightly quirky grotesque); Outfit for body text and buttons.
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
 
-const body = Manrope({
+const body = Outfit({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
@@ -207,6 +207,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </div>
         </header>
         <NavLens />
+        <CardFx />
         {/* Closes the phone panel when a link is tapped or Escape is pressed. */}
         <script
           dangerouslySetInnerHTML={{

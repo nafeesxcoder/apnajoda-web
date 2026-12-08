@@ -225,7 +225,7 @@ export default function Home() {
           <div className="glass-stage">
             <div className="cards flow">
               {FEATURES.map((feature) => (
-                <article className="glass feature-card" key={feature.title}>
+                <article className="glass card-spot feature-card" data-fx="spot" key={feature.title}>
                   <SiteIcon name={feature.icon} />
                   <h3>{feature.title}</h3>
                   <p>{feature.text}</p>
@@ -259,7 +259,7 @@ export default function Home() {
           <div className="glass-stage">
             <div className="steps-grid">
               {STEPS.map((step, index) => (
-                <article className="glass" key={step.title}>
+                <article className="glass card-step" key={step.title}>
                   <SiteIcon name={step.icon} />
                   <p className="eyebrow">Step {index + 1}</p>
                   <h3>{step.title}</h3>
@@ -283,7 +283,7 @@ export default function Home() {
           <div className="glass-stage">
             <div className="plan-grid">
               {PLANS.map((plan) => (
-                <article className="glass" key={plan.id}>
+                <article className="glass card-tier" data-fx="tilt" key={plan.id}>
                   <SiteIcon name={plan.icon} />
                   <h3>{plan.name}</h3>
                   <p className="plan-tagline">{plan.tagline}</p>
@@ -313,7 +313,7 @@ export default function Home() {
           <div className="glass-stage">
             <div className="steps-grid">
               {SAFETY.map((item) => (
-                <article className="glass" key={item.title}>
+                <article className="glass card-stamp" key={item.title}>
                   <SiteIcon name={item.icon} />
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
@@ -335,7 +335,7 @@ export default function Home() {
           </div>
           <div className="glass-stage">
             <div className="detail-grid">
-              <article className="glass">
+              <article className="glass card-stamp">
                 <SiteIcon name="phone" />
                 <h3>Android app</h3>
                 <p>Get Apnajoda on Google Play. Plus and Pro are bought inside the app.</p>
@@ -343,7 +343,7 @@ export default function Home() {
                   <a href={PLAY_URL}>Get it on Google Play →</a>
                 </p>
               </article>
-              <article className="glass">
+              <article className="glass card-stamp">
                 <SiteIcon name="monitor" />
                 <h3>Computer</h3>
                 <p>Open Apnajoda in your browser on a computer and sign in to the web app.</p>
