@@ -17,6 +17,7 @@ const PAGES: { path: string; priority: number }[] = [
   { path: "/safety/tips/", priority: 0.6 },
   { path: "/safety/reporting/", priority: 0.6 },
   { path: "/safety/community-guidelines/", priority: 0.6 },
+  { path: "/safety/child-safety/", priority: 0.6 },
   { path: "/safety/privacy-security/", priority: 0.6 },
   { path: "/help/", priority: 0.7 },
   { path: "/pricing.html", priority: 0.5 },
