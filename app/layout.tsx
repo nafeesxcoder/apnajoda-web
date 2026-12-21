@@ -6,7 +6,6 @@ import AppQrCode from "@/components/AppQrCode";
 import BackToTop from "@/components/BackToTop";
 import CardFx from "@/components/CardFx";
 import HeaderScroll from "@/components/HeaderScroll";
-import NavLens from "@/components/NavLens";
 import NavMenus from "@/components/NavMenus";
 import SiteIcon, { type SiteIconName } from "@/components/SiteIcon";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -170,7 +169,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <img src="/apnajoda-logo-rose.png" alt="Apnajoda" width={160} height={46} />
               </a>
               <nav aria-label="Main">
-                <span className="nav-lens" aria-hidden="true" />
                 {NAV.map((item, index) =>
                   item.children ? (
                     <details className="nav-item" key={item.href} style={{ "--i": index } as CSSProperties}>
@@ -210,7 +208,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </div>
           </div>
         </header>
-        <NavLens />
         <HeaderScroll />
         <NavMenus />
         <CardFx />
