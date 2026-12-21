@@ -51,6 +51,7 @@ const NAV: NavItem[] = [
       { href: "/safety/tips/", label: "Safety tips", note: "Before, during and after a date" },
       { href: "/safety/reporting/", label: "Reporting and blocking", note: "What happens after you report" },
       { href: "/safety/privacy-security/", label: "Privacy and security", note: "What we keep, and for how long" },
+      { href: "/safety/child-safety/", label: "Child safety", note: "Zero tolerance for child abuse" },
     ],
   },
   { href: "/help/", label: "Support" },
