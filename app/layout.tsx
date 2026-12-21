@@ -77,6 +77,7 @@ const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
       { href: "/safety/tips/", label: "Safety tips" },
       { href: "/safety/reporting/", label: "Reporting and blocking" },
       { href: "/safety/privacy-security/", label: "Privacy and security" },
+      { href: "/safety/child-safety/", label: "Child safety" },
     ],
   },
   {
